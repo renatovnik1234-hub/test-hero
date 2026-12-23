@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: unzip -o test-hero.zip -d project
+      - run: chmod +x gradlew && ./gradlew build
+        working-directory: project
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-hero-jar
+          path: project/build/libs/
